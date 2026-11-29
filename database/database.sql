@@ -54,7 +54,7 @@ CREATE TABLE `usuario` (
   `status` varchar(20) DEFAULT 'Ativo'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
-NSERT INTO `usuario` (`id_usuario`, `id_pessoa`, `login`, `senha`, `data_cadastro`, `status`) VALUES
+INSERT INTO `usuario` (`id_usuario`, `id_pessoa`, `login`, `senha`, `data_cadastro`, `status`) VALUES
 (2, 2, 'manoel-gaeu123', '$2y$10$1Xb8c.k9qHvUv3mpzv47QeKt.ZiM8sHTPcy8CRlQGgCsgkfzxJW/2', '2026-11-25 13:58:22', 'Ativo');
 
 
@@ -87,10 +87,6 @@ ALTER TABLE `postagem`
 --
 -- Índices de tabela `users`
 --
-ALTER TABLE `users`
-  ADD PRIMARY KEY (`id`),
-  ADD UNIQUE KEY `email` (`email`);
-
 --
 -- Índices de tabela `usuario`
 --
@@ -128,11 +124,6 @@ ALTER TABLE `postagem`
   MODIFY `id_postagem` int(11) NOT NULL AUTO_INCREMENT;
 
 --
--- AUTO_INCREMENT de tabela `users`
---
-ALTER TABLE `users`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
-
 --
 -- AUTO_INCREMENT de tabela `usuario`
 --
@@ -175,10 +166,3 @@ COMMIT;
 
 
 
-
-
-
-INSERT INTO users (name, email) VALUES
-  ('Ana',   'ana@exemplo.com'),
-  ('Bruno', 'bruno@exemplo.com'),
-  ('Carla', 'carla@exemplo.com');

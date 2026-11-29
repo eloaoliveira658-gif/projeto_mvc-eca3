@@ -8,10 +8,23 @@ define('BASE_URL', rtrim(str_replace('\\', '/', $base), '/'));
 
 // 1) Autoload
 spl_autoload_register(function (string $class) {
-    $file = __DIR__ . '/../app/'
-        . str_replace(['App\\', '\\'], ['', '/'], $class) . '.php';
-    if (is_file($file))
-        require $file;
+    $relative = str_replace(['App\\', '\\'], ['', '/'], $class) . '.php';
+    $file = __DIR__ . '/../app/' . $relative;
+    if (is_file($file)) {
+        require_once $file;
+        return;
+    }
+
+    // Os arquivos antigos do projeto usam maiúsculas/minúsculas diferentes.
+    $directory = dirname($file);
+    if (is_dir($directory)) {
+        foreach (scandir($directory) as $item) {
+            if (strtolower($item) === strtolower(basename($relative))) {
+                require_once $directory . '/' . $item;
+                return;
+            }
+        }
+    }
 });
 
 require __DIR__ . '/../app/helpers.php';

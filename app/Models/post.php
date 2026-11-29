@@ -1,69 +1,53 @@
 <?php
+namespace App\Models;
+
+use PDO;
 
 class Post
 {
-    private PDO $db;
-
-    public function __construct(PDO $db)
+    public static function listar(): array
     {
-        $this->db = $db;
+        $sql = 'SELECT p.id_postagem AS id, p.id_usuario AS usuario_id,
+                       p.titulo, p.conteudo, p.data_publicacao AS data_criacao,
+                       pe.nome
+                FROM postagem p
+                INNER JOIN usuario u ON u.id_usuario = p.id_usuario
+                INNER JOIN pessoa pe ON pe.id_pessoa = u.id_pessoa
+                WHERE p.status <> "Excluido"
+                ORDER BY p.data_publicacao DESC';
+        return Database::connect()->query($sql)->fetchAll();
     }
 
-    public function listar()
+    public static function buscar(int $id): ?array
     {
-        $sql = "SELECT post.*, usuario.nome
-                FROM post
-                INNER JOIN usuario
-                ON post.usuario_id = usuario.id
-                ORDER BY post.data_criacao DESC";
-
-        return $this->db->query($sql)->fetchAll(PDO::FETCH_ASSOC);
-    }
-
-    public function buscar($id)
-    {
-        $sql = "SELECT * FROM post WHERE id = ?";
-        $stmt = $this->db->prepare($sql);
+        $stmt = Database::connect()->prepare(
+            'SELECT p.id_postagem AS id, p.id_usuario AS usuario_id,
+                    p.titulo, p.conteudo, p.data_publicacao AS data_criacao,
+                    pe.nome
+             FROM postagem p
+             INNER JOIN usuario u ON u.id_usuario = p.id_usuario
+             INNER JOIN pessoa pe ON pe.id_pessoa = u.id_pessoa
+             WHERE p.id_postagem = ? AND p.status <> "Excluido"'
+        );
         $stmt->execute([$id]);
-
-        return $stmt->fetch(PDO::FETCH_ASSOC);
+        return $stmt->fetch() ?: null;
     }
 
-    public function cadastrar($usuario, $titulo, $conteudo)
+    public static function cadastrar(int $usuarioId, string $titulo, string $conteudo): bool
     {
-        $sql = "INSERT INTO post
-                (usuario_id, titulo, conteudo)
-                VALUES (?, ?, ?)";
-
-        $stmt = $this->db->prepare($sql);
-
-        return $stmt->execute([
-            $usuario,
-            $titulo,
-            $conteudo
-        ]);
+        $stmt = Database::connect()->prepare(
+            'INSERT INTO postagem (id_usuario, titulo, conteudo, status)
+             VALUES (?, ?, ?, "Ativo")'
+        );
+        return $stmt->execute([$usuarioId, $titulo, $conteudo]);
     }
 
-    public function editar($id, $titulo, $conteudo)
+    public static function excluir(int $id, int $usuarioId): bool
     {
-        $sql = "UPDATE post
-                SET titulo = ?, conteudo = ?
-                WHERE id = ?";
-
-        $stmt = $this->db->prepare($sql);
-
-        return $stmt->execute([
-            $titulo,
-            $conteudo,
-            $id
-        ]);
-    }
-
-    public function excluir($id)
-    {
-        $sql = "DELETE FROM post WHERE id = ?";
-        $stmt = $this->db->prepare($sql);
-
-        return $stmt->execute([$id]);
+        $stmt = Database::connect()->prepare(
+            'UPDATE postagem SET status = "Excluido"
+             WHERE id_postagem = ? AND id_usuario = ?'
+        );
+        return $stmt->execute([$id, $usuarioId]);
     }
 }

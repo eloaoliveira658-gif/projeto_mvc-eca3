@@ -16,10 +16,8 @@
         <h2>O que são direitos digitais?</h2>
 
         <p>
-            São direitos que devem ser respeitados durante
-            o uso da internet e das tecnologias digitais.
-            Eles envolvem privacidade, proteção de dados,
-            liberdade de expressão, informação e segurança.
+            Os direitos digitais são a extensão dos direitos humanos e das garantias fundamentais para o ambiente virtual.
+             Eles protegem o cidadão no uso da internet e das tecnologias digitais, no Brasil e no mundo.
         </p>
 
         <p>
@@ -120,11 +118,11 @@
              </div>
 
         <div class="exemplo-card">
-            <h3><i class="fa-solid fa-comment-slash"></i> Cyberbullying</h3>
+            <h3><i class="fa-solid fa-comment-slash"></i> o que é o Cyberbullying ?</h3>
             <p>
-                Alguém utiliza comentários e mensagens
-                para humilhar ou intimidar outra pessoa.
-                O respeito também é obrigatório na internet.
+                é a prática intencional e repetida de intimidar, humilhar, ameaçar ou perseguir alguém por
+                 meio de tecnologias digitais. Ele acontece em redes sociais, aplicativos de
+                  mensagens, jogos online, e-mails e sites.
             </p>
         </div>
 

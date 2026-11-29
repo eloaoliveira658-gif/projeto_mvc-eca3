@@ -10,7 +10,7 @@ initial-scale=1">
     <!-- Imagem opcional: adicione public/img/logo.png antes de usar. -->
     <link rel="stylesheet" href="<?= e(asset('css/estilo.css')) ?>">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-
+</head>
 <body>
 
 <header class="topo">

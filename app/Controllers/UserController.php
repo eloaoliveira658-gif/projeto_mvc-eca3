@@ -116,6 +116,8 @@ class UserController
                     'email' => $user['email'],
                     'login' => $user['login'],
                 ];
+                // Mantém compatibilidade com as páginas antigas do projeto.
+                $_SESSION['usuario_id'] = (int) $user['id'];
 
                 header('Location: ' . url('user/index'));
                 exit;

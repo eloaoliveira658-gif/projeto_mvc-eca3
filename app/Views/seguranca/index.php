@@ -16,15 +16,13 @@
         <h2>O que é segurança digital?</h2>
 
         <p>
-            Segurança digital é o conjunto de cuidados
-            e práticas que ajudam a proteger informações,
-            dispositivos e pessoas durante o uso da internet.
+        é o conjunto de práticas, ferramentas e tecnologias usadas para proteger dados, dispositivos, redes e sistemas
+         contra acessos não autorizados, invasões e golpes na internet.
         </p>
 
         <p>
-            Ela envolve a proteção de dados pessoais,
-            senhas, contas, imagens e informações
-            compartilhadas em ambientes virtuais.
+           Esse conceito atua como um escudo para garantir a privacidade e evitar prejuízos financeiros,
+            tanto para usuários comuns quanto para empresas.
         </p>
     </section>
 
@@ -152,6 +150,7 @@
             <li>Bloqueie e denuncie a conta ou o conteúdo na plataforma.</li>
             <li>Procure um adulto de confiança.</li>
             <li>Se necessário, procure os órgãos de proteção competentes.</li>
+            <li>Reforce a segurança.</li>
         </ul>
     </section>
 
@@ -161,10 +160,9 @@
         <div class="exemplo-card">
             <h3><i class="fa-solid fa-phone"></i> Disque 100</h3>
             <p>
-                Canal nacional para receber denúncias
-                de violações de direitos humanos,
-                incluindo situações envolvendo crianças
-                e adolescentes.
+               ligando gratuitamente para o Disque 100 (Direitos Humanos) ou para o 190 (Polícia Militar) em casos de
+                emergência. Além disso, ela pode pedir apoio presencialmente na escola, no posto de saúde, no Conselho
+                 Tutelar ou para um adulto de confiança.
             </p>
             <a href="https://www.gov.br/mdh/pt-br/ondh"
                target="_blank"

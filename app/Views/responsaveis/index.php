@@ -56,7 +56,7 @@
                 <h3>Acompanhar</h3>
                 <p>
                     Conhecer os aplicativos e plataformas
-                    utilizados e acompanhar as atividades
+                    utilizados pelas crianças e adolecentes e acompanhar as atividades
                     de acordo com a idade.
                 </p>
             </article>

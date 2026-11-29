@@ -1,139 +1,108 @@
 <?php
 namespace App\Controllers;
 
-use App\Database;
+use App\Models\Post;
 use App\Models\Comentario;
-use App\Models\Post ;
-use App\Controllers\PageController;
 
-require_once __DIR__ . '/Models/pageController.php';
-require_once __DIR__ . '/../Models/Post.php';
-require_once __DIR__ . '/../Models/Comentario.php';
-
-class ChatController extends PageController {
-    private $post;
-    private $comentario;
-
+class ChatController extends PageController
+{
     public function __construct()
     {
         if (session_status() === PHP_SESSION_NONE) {
             session_start();
         }
-
-        // Adapte esta conexão ao seu projeto.
-        require_once __DIR__ . '/../Database.php';
-
-        $db = Database::getConnection();
-
-        $this->post = new Post($db);
-        $this->comentario = new Comentario($db);
     }
 
-    public function index():void
+    private function usuarioId(): int
     {
-        $posts = $this->post->listar();
+        return (int) ($_SESSION['usuario']['id'] ?? $_SESSION['usuario_id'] ?? 0);
+    }
 
-        $this->render('chat/index', 'Chat', [
-            'posts' => $posts
+    private function exigirLogin(): void
+    {
+        if ($this->usuarioId() <= 0) {
+            header('Location: ' . url('user/login'));
+            exit;
+        }
+    }
+
+    public function index(): void
+    {
+        $this->render('Chat/index', 'Chat ECA Digital', [
+            'posts' => Post::listar(),
+            'usuarioId' => $this->usuarioId(),
         ]);
     }
 
-    public function publicar():void
+    public function publicar(): void
     {
-        $this->verificarLogin();
+        $this->exigirLogin();
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+            http_response_code(405);
+            exit('Método não permitido.');
+        }
 
-        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            $titulo = trim($_POST['titulo'] ?? '');
-            $conteudo = trim($_POST['conteudo'] ?? '');
+        $titulo = trim($_POST['titulo'] ?? '');
+        $conteudo = trim($_POST['conteudo'] ?? '');
 
-            if ($titulo !== '' && $conteudo !== '') {
-                $this->post->cadastrar(
-                    $_SESSION['usuario_id'],
-                    $titulo,
-                    $conteudo
-                );
-            }
+        if ($titulo !== '' && $conteudo !== '') {
+            Post::cadastrar($this->usuarioId(), $titulo, $conteudo);
         }
 
         header('Location: ' . url('chat/index'));
         exit;
     }
 
-    public function comentar()
+    public function comentarios(): void
     {
-        $this->verificarLogin();
-
-        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            $postId = (int)($_POST['post_id'] ?? 0);
-            $conteudo = trim($_POST['conteudo'] ?? '');
-
-            if ($postId > 0 && $conteudo !== '') {
-                $this->comentario->cadastrar(
-                    $postId,
-                    $_SESSION['usuario_id'],
-                    $conteudo
-                );
-            }
-
-            header('Location: ' . url('chat/comentarios?id=' . $postId));
-            exit;
-        }
-    }
-
-    public function comentarios()
-    {
-        $id = (int)($_GET['id'] ?? 0);
-
-        $post = $this->post->buscar($id);
-
+        $id = (int) ($_GET['id'] ?? 0);
+        $post = Post::buscar($id);
         if (!$post) {
             header('Location: ' . url('chat/index'));
             exit;
         }
 
-        $comentarios = $this->comentario->listarPorPost($id);
-
-        $this->render('chat/comentarios', 'Comentários', [
+        $this->render('Chat/comentario', 'Comentários', [
             'post' => $post,
-            'comentarios' => $comentarios
+            'comentarios' => Comentario::listarPorPost($id),
+            'usuarioId' => $this->usuarioId(),
         ]);
     }
 
-    public function excluirPost()
+    public function comentar(): void
     {
-        $this->verificarLogin();
-
-        $id = (int)($_POST['id'] ?? 0);
-        $post = $this->post->buscar($id);
-
-        if ($post && $post['usuario_id'] == $_SESSION['usuario_id']) {
-            $this->post->excluir($id);
+        $this->exigirLogin();
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+            http_response_code(405);
+            exit('Método não permitido.');
         }
 
+        $postId = (int) ($_POST['post_id'] ?? 0);
+        $conteudo = trim($_POST['conteudo'] ?? '');
+        if ($postId > 0 && $conteudo !== '' && Post::buscar($postId)) {
+            Comentario::cadastrar($postId, $this->usuarioId(), $conteudo);
+        }
+
+        header('Location: ' . url('chat/comentarios?id=' . $postId));
+        exit;
+    }
+
+    public function excluirPost(): void
+    {
+        $this->exigirLogin();
+        $id = (int) ($_POST['id'] ?? 0);
+        Post::excluir($id, $this->usuarioId());
         header('Location: ' . url('chat/index'));
         exit;
     }
 
-    private function verificarLogin()
+    public function excluirComentario(): void
     {
-        if (empty($_SESSION['usuario_id'])) {
-            header('Location: ' . url('login/index'));
-            exit;
-        }
+        $this->exigirLogin();
+        $id = (int) ($_POST['id'] ?? 0);
+        $postId = (int) ($_POST['post_id'] ?? 0);
+        Comentario::excluir($id, $this->usuarioId());
+        header('Location: ' . url('chat/comentarios?id=' . $postId));
+        exit;
     }
-    public function excluirComentario()
-{
-    $this->verificarLogin();
-
-    $id = (int)($_POST['id'] ?? 0);
-    $postId = (int)($_POST['post_id'] ?? 0);
-
-    $this->comentario->excluir(
-        $id,
-        $_SESSION['usuario_id']
-    );
-
-    header('Location: ' . url('chat/comentarios?id=' . $postId));
-    exit;
-}
 }

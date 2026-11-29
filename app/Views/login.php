@@ -35,6 +35,7 @@ require_once __DIR__ . '/../Views/users/login.php';
 <?php endif; ?>
 
 <form method="POST" action="<?= htmlspecialchars(url('user/login')) ?>">
+    <input type="hidden" name="csrf" value="<?= htmlspecialchars($csrf ?? "") ?>">
     <label for="login">Nome de usuário</label>
     <input
         id="login"
