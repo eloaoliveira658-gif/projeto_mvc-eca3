@@ -28,7 +28,7 @@ button { margin-top: 1rem; padding: 0.5rem 1.25rem; }
 .lista li { margin: 0.5rem 0; }
 
   * {
-    margin: 0;
+    margin: 50;
     padding: 0;
     box-sizing: border-box;
 }
@@ -851,74 +851,80 @@ body.escuro .card {
         padding: 12px;
     }
 }
-/* Cadastro: formulário em duas colunas, adaptável a celular */
-.cadastro-pagina { padding: 48px 18px; background: linear-gradient(135deg,#f7edff,#fff 55%,#f2e7fb); }
-.cadastro-painel { max-width: 1080px; min-height: 650px; margin: 0 auto; display: grid; grid-template-columns: .88fr 1.12fr; overflow: hidden; border-radius: 26px; background: #fff; box-shadow: 0 18px 55px rgba(66,24,91,.13); }
-.cadastro-ilustracao { padding: 58px 44px; color: #fff; background: linear-gradient(150deg,#4e176f,#7d35a2 65%,#a66ac5); display: flex; flex-direction: column; justify-content: center; }
-.cadastro-icone { width: 76px; height: 76px; display: grid; place-items: center; border-radius: 22px; background: rgba(255,255,255,.16); font-size: 38px; margin-bottom: 24px; }
-.cadastro-selo { font-size: 12px; letter-spacing: 2px; font-weight: 800; color: #ead7f5; }
-.cadastro-ilustracao h2 { font-size: 29px; line-height: 1.25; margin: 15px 0; color: #fff; }
-.cadastro-ilustracao p { line-height: 1.7; color: #f2e7f8; }
-.cadastro-ilustracao ul { list-style: none; padding: 12px 0 0; }
-.cadastro-ilustracao li { margin: 13px 0; color: #fff; }
-.cadastro-ilustracao li i { margin-right: 9px; color: #e8c9fa; }
-.cadastro-conteudo { padding: 38px clamp(24px,5vw,58px); }
-.cadastro-voltar { color: #76518a; text-decoration: none; font-size: 14px; }
-.cadastro-titulo { margin: 34px 0 25px; }
-.cadastro-titulo span { color: #8b4bab; font-size: 11px; letter-spacing: 2px; font-weight: 800; }
-.cadastro-titulo h1 { color: #38134e; font-size: 32px; margin: 8px 0; }
-.cadastro-titulo p { color: #786b80; margin: 0; }
-.form-cadastro { display: flex; flex-direction: column; gap: 17px; }
-.campo-cadastro label { display: block; color: #493653; font-weight: 700; font-size: 14px; margin: 0 0 8px; }
-.campo-input { display: flex; align-items: center; gap: 10px; border: 1px solid #e4d6eb; border-radius: 11px; padding: 0 13px; background: #fdfbff; transition: .2s; }
-.campo-input:focus-within { border-color: #914db1; box-shadow: 0 0 0 3px rgba(145,77,177,.11); }
-.campo-input i { color: #9362a8; width: 18px; text-align: center; }
-.campo-input input { border: 0 !important; outline: 0; box-shadow: none !important; background: transparent; padding: 13px 0; min-width: 0; color: #33243a; }
-.campo-cadastro small { display: block; color: #887b8f; margin-top: 6px; font-size: 11px; }
-.botao-cadastrar { border: 0; border-radius: 12px; padding: 15px 18px; color: #fff; background: linear-gradient(100deg,#702a91,#914db1); font-weight: 700; font-size: 15px; cursor: pointer; margin-top: 5px; }
-.botao-cadastrar:hover { background: #572071; }
-.botao-cadastrar i { margin-left: 8px; }
-.cadastro-login { text-align: center; color: #786b80; font-size: 14px; margin-top: 22px; }
-.cadastro-login a { color: #792f9b; font-weight: 700; text-decoration: none; }
-.cadastro-pagina .erro { font-size: 12px; margin-top: 6px; }
+/* Cabeçalho e menu de perfil */
+.topo { position: relative; z-index: 50; }
+.logo { color: inherit; text-decoration: none; flex-shrink: 0; }
+.logo-texto { display: flex; flex-direction: column; gap: 3px; }
+.logo-texto strong { font-size: 22px; color: #501078; }
+.logo-texto small { font-size: 11px; color: #351044; }
+.acoes { flex-shrink: 0; }
+.botao-tema { border: 0; background: transparent; color: #53117e; font-size: 21px; cursor: pointer; padding: 8px; }
+.entrar-topo { color: #fff; background: #7115a1; padding: 10px 18px; border-radius: 22px; text-decoration: none; font-weight: 700; }
+.perfil-menu { position: relative; }
+.perfil-avatar { width: 43px; height: 43px; border: 2px solid #fff; border-radius: 50%; padding: 0; overflow: hidden; background: #7115a1; color: #fff; cursor: pointer; display: grid; place-items: center; font-size: 18px; font-weight: 700; box-shadow: 0 0 0 2px #8e4ab4; }
+.perfil-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.perfil-dropdown { display: none; position: absolute; top: calc(100% + 12px); right: 0; width: 270px; padding: 10px; background: #fff; border: 1px solid #eadcf2; border-radius: 16px; box-shadow: 0 12px 35px rgba(45, 15, 60, .2); z-index: 1000; }
+.perfil-dropdown.aberto { display: block; }
+.perfil-resumo { display: flex; align-items: center; gap: 10px; padding: 10px 8px 14px; border-bottom: 1px solid #eee2f3; margin-bottom: 6px; }
+.perfil-resumo > img, .perfil-letra { width: 42px; height: 42px; flex: 0 0 42px; border-radius: 50%; object-fit: cover; display: grid; place-items: center; background: #ead8f5; color: #57117c; font-weight: 700; }
+.perfil-resumo div { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.perfil-resumo strong { color: #32104d; overflow-wrap: anywhere; }
+.perfil-resumo small { color: #786b80; overflow-wrap: anywhere; font-size: 11px; }
+.perfil-dropdown > a, .perfil-dropdown form button { width: 100%; display: flex; align-items: center; gap: 11px; padding: 11px 9px; border: 0; border-radius: 9px; background: transparent; color: #392148; text-decoration: none; text-align: left; font: inherit; cursor: pointer; }
+.perfil-dropdown > a:hover, .perfil-dropdown form button:hover { background: #f5eafa; color: #7115a1; }
+.perfil-dropdown form { margin: 0; border-top: 1px solid #eee2f3; padding-top: 5px; }
+.perfil-dropdown form button { color: #a52b45; }
+.main-conteudo { min-height: 55vh; }
 
-/* Chat e comentários */
-.chat-container { max-width: 900px; margin: 42px auto; padding: 0 20px 35px; }
-.chat-cabecalho { padding: 24px 10px 30px; }
-.chat-etiqueta { color: #8744a4; font-size: 11px; letter-spacing: 1.5px; font-weight: 800; }
-.chat-cabecalho h1 { color: #42145d; font-size: clamp(28px,4vw,38px); margin: 12px 0 8px; }
-.chat-cabecalho p { color: #766b7b; }
-.form-publicacao { border: 1px solid #eee3f4; border-radius: 18px; padding: 25px; }
-.form-publicacao h2 { color: #4d2165; margin: 0 0 18px; }
-.form-publicacao label { color: #4b3a53; font-weight: 700; font-size: 14px; margin: 12px 0 7px; }
-.form-publicacao input,.form-publicacao textarea { border: 1px solid #e3d7e9; background: #fdfbff; padding: 13px 14px; border-radius: 10px; }
-.form-publicacao textarea { min-height: 125px; }
-.form-publicacao input:focus,.form-publicacao textarea:focus { outline: 2px solid #d8b9e8; border-color: #8b4bab; }
-.form-publicacao button { margin-top: 12px; }
-.chat-aviso { margin: 20px 0 28px; padding: 16px 18px; border-radius: 12px; background: #f4eafa; color: #523263; }
-.chat-aviso a,.post-acoes a { color: #762f98; font-weight: 700; text-decoration: none; }
-.chat-lista-titulo { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 32px 0 17px; }
-.chat-lista-titulo h2 { color: #42145d; margin: 0; font-size: 22px; }
-.chat-lista-titulo span { color: #897b90; font-size: 12px; }
-.post-card { border: 1px solid #eee5f2; border-radius: 16px; padding: 23px; }
-.post-autor { display: flex; align-items: center; gap: 11px; margin-bottom: 17px; }
-.post-avatar { width: 39px; height: 39px; display: grid; place-items: center; border-radius: 50%; background: #f0e2f7; color: #743a91; }
-.post-autor strong { display: block; color: #493054; }
-.post-autor small,.comentario-card small { display: block; color: #94879a; font-size: 11px; margin-top: 3px; }
-.post-card h3,.post-card h2 { color: #55216f; margin: 0 0 12px; }
-.post-card p,.comentario-card p { color: #514757; line-height: 1.7; overflow-wrap: anywhere; }
-.post-acoes { border-top: 1px solid #f0e9f3; padding-top: 14px; }
-.post-acoes form,.comentario-card form { margin: 0; }
-.post-acoes button,.comentario-card button { margin: 0; }
-.botao-excluir { background: #f8edf0 !important; color: #9b4058 !important; padding: 8px 12px !important; font-size: 12px; }
-.chat-vazio { text-align: center; padding: 45px 20px; border: 1px dashed #d9c7e3; border-radius: 16px; color: #796b82; }
-.chat-vazio > i { font-size: 34px; color: #a77aba; }
-.chat-vazio h3 { color: #4c285e; }
-.chat-voltar { display: inline-block; margin: 0 0 22px; color: #743a91; text-decoration: none; font-weight: 700; }
-.post-destaque { margin-top: 10px; }
-.comentario-card { border: 1px solid #eee5f2; border-left: 4px solid #9252ad; border-radius: 12px; padding: 18px; background: #fff; }
-.comentario-card > strong { color: #54266a; }
-.comentario-card p { margin: 8px 0; }
-.chat-sem-comentarios { color: #827589; padding: 12px 0; }
-.form-comentario { margin-top: 25px; }
-@media (max-width: 760px) { .cadastro-painel { grid-template-columns: 1fr; } .cadastro-ilustracao { padding: 32px 28px; } .cadastro-ilustracao h2 { font-size: 23px; } .cadastro-ilustracao ul { display: grid; grid-template-columns: 1fr; } .cadastro-conteudo { padding: 30px 24px; } .chat-container { margin-top: 25px; } }
+/* Formulários de conta e perfil */
+.conta-pagina { min-height: 55vh; padding: 45px 18px; display: flex; justify-content: center; align-items: flex-start; background: #fffaff; }
+.conta-card { width: min(100%, 560px); background: #fff; border: 1px solid #ead8f4; border-radius: 22px; padding: 30px; box-shadow: 0 10px 30px rgba(75, 20, 100, .10); }
+.conta-card h1 { color: #421064; text-align: center; margin: 8px 0; }
+.conta-card > p { text-align: center; color: #76677d; line-height: 1.5; }
+.conta-icone { width: 58px; height: 58px; margin: 0 auto 12px; display: grid; place-items: center; border-radius: 50%; background: #f1e1fa; color: #7115a1; font-size: 25px; }
+.form-conta { display: flex; flex-direction: column; gap: 9px; margin-top: 22px; }
+.form-conta label { margin: 5px 0 0; color: #421064; font-weight: 700; }
+.form-conta input { width: 100%; padding: 12px 14px; border: 1px solid #d9c2e5; border-radius: 11px; background: #fff; color: #32104d; }
+.form-conta input:focus { outline: 2px solid #c88be4; border-color: #8d37b6; }
+.form-conta input[type=file] { padding: 9px; }
+.form-conta button { width: 100%; margin-top: 12px; }
+.conta-alternativa { margin-top: 20px; }
+.conta-alternativa a, .link-voltar { color: #7115a1; font-weight: 700; }
+.link-voltar { display: block; text-align: center; margin-top: 22px; }
+.perfil-capa { display: flex; justify-content: center; margin-bottom: 12px; }
+.perfil-capa img, .perfil-capa span { width: 92px; height: 92px; border-radius: 50%; object-fit: cover; display: grid; place-items: center; background: #ead8f5; color: #57117c; font-size: 36px; font-weight: 700; }
+.sucesso { color: #167344 !important; background: #eaf8ef; border-radius: 9px; padding: 10px; }
+.config-bloco { margin-top: 25px; padding-top: 20px; border-top: 1px solid #eee2f3; }
+.config-bloco h2 { color: #511078; font-size: 19px; }
+.config-bloco p { line-height: 1.6; color: #5d5263; }
+.boas-vindas-conta { align-self: stretch; }
+
+@media (max-width: 1050px) {
+  .topo { flex-wrap: wrap; }
+  .menu-principal { order: 3; width: 100%; justify-content: center; }
+}
+@media (max-width: 650px) {
+  .topo { padding: 12px 4%; flex-wrap: wrap; }
+  .logo-texto strong { font-size: 18px; }
+  .menu-principal { gap: 8px; }
+  .menu-principal a { font-size: 12px; margin: 0; }
+  .acoes { margin-left: auto; }
+  .perfil-dropdown { right: -4px; }
+  .conta-card { padding: 22px 18px; }
+}
+
+body.escuro .conta-pagina { background: #20152a; }
+body.escuro .conta-card, body.escuro .perfil-dropdown { background: #30223a; border-color: #594365; color: #f8efff; }
+body.escuro .conta-card h1, body.escuro .form-conta label, body.escuro .perfil-dropdown > a { color: #f3ddff; }
+body.escuro .conta-card > p, body.escuro .config-bloco p { color: #d4c3df; }
+body.escuro .form-conta input { background: #24192c; color: #fff; border-color: #6c527a; }
+.ajuda-campo { color: #786b80; font-size: 12px; line-height: 1.4; }
+
+/* Confirmação de cadastro */
+.pagina-sucesso-cadastro { align-items: center; min-height: 65vh; }
+.cartao-sucesso-cadastro { text-align: center; max-width: 560px; }
+.sucesso-icone-grande { width: 82px; height: 82px; margin: 0 auto 18px; border-radius: 50%; display: grid; place-items: center; color: #fff; background: #27965b; font-size: 36px; box-shadow: 0 8px 22px rgba(39,150,91,.22); }
+.cartao-sucesso-cadastro h1 { margin-bottom: 14px; }
+.cartao-sucesso-cadastro p { line-height: 1.7; }
+.botao-voltar-inicio { display: inline-flex; align-items: center; justify-content: center; gap: 10px; margin-top: 18px; text-decoration: none; }
+body.escuro .cartao-sucesso-cadastro p { color: #e1d4e9; }

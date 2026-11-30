@@ -6,49 +6,20 @@ use App\Models\Comentario;
 
 class ChatController extends PageController
 {
-    public function __construct()
-    {
-        if (session_status() === PHP_SESSION_NONE) {
-            session_start();
-        }
-    }
-
-    private function usuarioId(): int
-    {
-        return (int) ($_SESSION['usuario']['id'] ?? $_SESSION['usuario_id'] ?? 0);
-    }
-
-    private function exigirLogin(): void
-    {
-        if ($this->usuarioId() <= 0) {
-            header('Location: ' . url('user/login'));
-            exit;
-        }
-    }
-
     public function index(): void
     {
-        $this->render('Chat/index', 'Chat ECA Digital', [
-            'posts' => Post::listar(),
-            'usuarioId' => $this->usuarioId(),
-        ]);
+        $this->render('Chat/index', 'Chat ECA Digital', ['posts' => Post::listar()]);
     }
 
     public function publicar(): void
     {
         $this->exigirLogin();
-        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-            http_response_code(405);
-            exit('Método não permitido.');
-        }
-
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') { http_response_code(405); exit('Método não permitido.'); }
         $titulo = trim($_POST['titulo'] ?? '');
         $conteudo = trim($_POST['conteudo'] ?? '');
-
         if ($titulo !== '' && $conteudo !== '') {
-            Post::cadastrar($this->usuarioId(), $titulo, $conteudo);
+            Post::cadastrar((int) $_SESSION['usuario_id'], $titulo, $conteudo);
         }
-
         header('Location: ' . url('chat/index'));
         exit;
     }
@@ -57,32 +28,22 @@ class ChatController extends PageController
     {
         $id = (int) ($_GET['id'] ?? 0);
         $post = Post::buscar($id);
-        if (!$post) {
-            header('Location: ' . url('chat/index'));
-            exit;
-        }
-
+        if (!$post) { http_response_code(404); exit('Publicação não encontrada.'); }
         $this->render('Chat/comentario', 'Comentários', [
             'post' => $post,
             'comentarios' => Comentario::listarPorPost($id),
-            'usuarioId' => $this->usuarioId(),
         ]);
     }
 
     public function comentar(): void
     {
         $this->exigirLogin();
-        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-            http_response_code(405);
-            exit('Método não permitido.');
-        }
-
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') { http_response_code(405); exit('Método não permitido.'); }
         $postId = (int) ($_POST['post_id'] ?? 0);
         $conteudo = trim($_POST['conteudo'] ?? '');
-        if ($postId > 0 && $conteudo !== '' && Post::buscar($postId)) {
-            Comentario::cadastrar($postId, $this->usuarioId(), $conteudo);
+        if ($postId && $conteudo !== '' && Post::buscar($postId)) {
+            Comentario::cadastrar($postId, (int) $_SESSION['usuario_id'], $conteudo);
         }
-
         header('Location: ' . url('chat/comentarios?id=' . $postId));
         exit;
     }
@@ -90,8 +51,7 @@ class ChatController extends PageController
     public function excluirPost(): void
     {
         $this->exigirLogin();
-        $id = (int) ($_POST['id'] ?? 0);
-        Post::excluir($id, $this->usuarioId());
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') Post::excluir((int) ($_POST['id'] ?? 0), (int) $_SESSION['usuario_id']);
         header('Location: ' . url('chat/index'));
         exit;
     }
@@ -101,8 +61,16 @@ class ChatController extends PageController
         $this->exigirLogin();
         $id = (int) ($_POST['id'] ?? 0);
         $postId = (int) ($_POST['post_id'] ?? 0);
-        Comentario::excluir($id, $this->usuarioId());
+        Comentario::excluir($id, (int) $_SESSION['usuario_id']);
         header('Location: ' . url('chat/comentarios?id=' . $postId));
         exit;
+    }
+
+    private function exigirLogin(): void
+    {
+        if (empty($_SESSION['usuario_id'])) {
+            header('Location: ' . url('user/login'));
+            exit;
+        }
     }
 }

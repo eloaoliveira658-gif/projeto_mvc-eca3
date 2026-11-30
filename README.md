@@ -47,7 +47,7 @@ Abra o terminal na pasta projeto_mvc:
 php -S localhost:8000 -t public public/router.php
 ```
 
-Abra http://localhost:8000/ para visualizar a página inicial do ECA Digital.
+Abra http://localhost:8000/user/index.
 O servidor embutido é destinado a desenvolvimento e não lê .htaccess.
 MySQL precisa estar iniciado separadamente.
 
@@ -55,7 +55,7 @@ MySQL precisa estar iniciado separadamente.
 
 Coloque projeto_mvc em htdocs, inicie Apache e MySQL e confirme que
 mod_rewrite e AllowOverride estão habilitados.
-Abra http://localhost/projeto_mvc-eca3/ (ou o nome exato da pasta dentro de htdocs), sem /public na URL.
+Abra http://localhost/projeto_mvc/user/index, sem /public na URL.
 Os dois arquivos .htaccess precisam estar presentes, inclusive o da raiz.
 As diretivas Options também precisam estar autorizadas; confira o log em caso de 500.
 

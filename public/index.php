@@ -1,6 +1,10 @@
 <?php
 declare(strict_types=1);
 
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
 // 0) Caminho base: '/projeto_mvc' em subpasta, '' em VirtualHost
 $base = dirname(dirname($_SERVER['SCRIPT_NAME']));
 define('BASE_URL', rtrim(str_replace('\\', '/', $base), '/'));
@@ -8,23 +12,10 @@ define('BASE_URL', rtrim(str_replace('\\', '/', $base), '/'));
 
 // 1) Autoload
 spl_autoload_register(function (string $class) {
-    $relative = str_replace(['App\\', '\\'], ['', '/'], $class) . '.php';
-    $file = __DIR__ . '/../app/' . $relative;
-    if (is_file($file)) {
-        require_once $file;
-        return;
-    }
-
-    // Os arquivos antigos do projeto usam maiúsculas/minúsculas diferentes.
-    $directory = dirname($file);
-    if (is_dir($directory)) {
-        foreach (scandir($directory) as $item) {
-            if (strtolower($item) === strtolower(basename($relative))) {
-                require_once $directory . '/' . $item;
-                return;
-            }
-        }
-    }
+    $file = __DIR__ . '/../app/'
+        . str_replace(['App\\', '\\'], ['', '/'], $class) . '.php';
+    if (is_file($file))
+        require $file;
 });
 
 require __DIR__ . '/../app/helpers.php';

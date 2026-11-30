@@ -11,7 +11,7 @@ class UserValidator
 
         if (trim($name) === '') {
             $errors['name'] = 'Informe seu nome.';
-        } elseif (mb_strlen($name) > 100) {
+        } elseif (strlen($name) > 100) {
             $errors['name'] = 'Nome muito grande.';
         }
 
@@ -19,7 +19,7 @@ class UserValidator
 
         if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
             $errors['email'] = 'Informe um e-mail válido.';
-        } elseif (mb_strlen($email) > 150) {
+        } elseif (strlen($email) > 150) {
             $errors['email'] = 'E-mail muito grande.';
         }
 

@@ -1,14 +1,8 @@
 Options -Indexes
-DirectoryIndex public/index.php
 RewriteEngine On
-
-# Bloqueia o acesso direto aos arquivos internos.
+# Impede acesso direto a arquivos internos e ocultos.
 RewriteRule ^(?:app|config)(?:/|$) - [F,L]
 RewriteRule (^|/)\. - [F,L]
-
-# Abre o controlador principal ao acessar a pasta do projeto.
-RewriteRule ^$ public/index.php [L]
-
-# Encaminha as demais rotas e arquivos para public.
+# Não encaminha novamente uma URL já reescrita.
 RewriteRule ^public(?:/|$) - [L]
 RewriteRule ^(.*)$ public/$1 [L]
