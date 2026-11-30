@@ -119,7 +119,7 @@ class UserController
                 // Mantém compatibilidade com as páginas antigas do projeto.
                 $_SESSION['usuario_id'] = (int) $user['id'];
 
-                header('Location: ' . url('user/index'));
+                header('Location: ' . url('home/index'));
                 exit;
             }
 
@@ -310,7 +310,7 @@ public function update(string $id = ''): void
         $input['password']
     );
 
-    header('Location: ' . url('user/index'));
+    header('Location: ' . url('home/index'));
     exit;
 }
 
@@ -326,7 +326,7 @@ public function destroy(string $id = ''): void
 
     User::delete((int) $id);
 
-    header('Location: ' . url('user/index'));
+    header('Location: ' . url('home/index'));
     exit;
 }
 }

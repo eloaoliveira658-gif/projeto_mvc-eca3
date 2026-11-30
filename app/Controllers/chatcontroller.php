@@ -4,10 +4,6 @@ namespace App\Controllers;
 use App\Models\Post;
 use App\Models\Comentario;
 
-require_once __DIR__ . '/Models/pageController.php';
-require_once __DIR__ . '/../Models/Post.php';
-require_once __DIR__ . '/../Models/Comentario.php';
-
 class ChatController extends PageController
 {
     public function __construct()

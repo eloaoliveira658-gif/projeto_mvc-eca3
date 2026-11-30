@@ -1,6 +1,14 @@
-Options -Indexes -MultiViews
-DirectoryIndex index.php
+Options -Indexes
+DirectoryIndex public/index.php
 RewriteEngine On
-RewriteCond %{REQUEST_FILENAME} !-f
-RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule ^(.*)$ index.php?url=$1 [QSA,L]
+
+# Bloqueia o acesso direto aos arquivos internos.
+RewriteRule ^(?:app|config)(?:/|$) - [F,L]
+RewriteRule (^|/)\. - [F,L]
+
+# Abre o controlador principal ao acessar a pasta do projeto.
+RewriteRule ^$ public/index.php [L]
+
+# Encaminha as demais rotas e arquivos para public.
+RewriteRule ^public(?:/|$) - [L]
+RewriteRule ^(.*)$ public/$1 [L]
