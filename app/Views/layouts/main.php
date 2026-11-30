@@ -39,12 +39,12 @@ $letraMenu = strtoupper(substr($nomeMenu, 0, 1));
                     <?php if ($fotoMenu): ?>
                         <img src="<?= e(asset($fotoMenu)) ?>" alt="Foto de perfil">
                     <?php else: ?>
-                        <span><?= e($letraMenu) ?></span>
+                        <i class="fa-solid fa-circle-user" aria-hidden="true"></i>
                     <?php endif; ?>
                 </button>
                 <div class="perfil-dropdown" id="perfilDropdown">
                     <div class="perfil-resumo">
-                        <?php if ($fotoMenu): ?><img src="<?= e(asset($fotoMenu)) ?>" alt=""><?php else: ?><span class="perfil-letra"><?= e($letraMenu) ?></span><?php endif; ?>
+                        <?php if ($fotoMenu): ?><img src="<?= e(asset($fotoMenu)) ?>" alt=""><?php else: ?><span class="perfil-letra"><i class="fa-solid fa-circle-user" aria-hidden="true"></i></span><?php endif; ?>
                         <div><strong><?= e($nomeMenu) ?></strong><small><?= e($usuarioMenu['email'] ?? '') ?></small></div>
                     </div>
                     <a href="<?= e(url('user/profile')) ?>"><i class="fa-regular fa-user"></i> Meu perfil</a>

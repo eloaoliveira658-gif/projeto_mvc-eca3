@@ -85,7 +85,7 @@ class User
     {
         $stmt = Database::connect()->prepare(
             'SELECT u.id_usuario AS id, u.id_pessoa, u.login, u.senha,
-                    p.nome AS name, p.email, p.foto_perfil
+                    p.nome AS name, p.email, ' . self::photoSelect() . '
              FROM usuario u INNER JOIN pessoa p ON p.id_pessoa = u.id_pessoa
              WHERE u.login = ? AND u.status = \'Ativo\' LIMIT 1'
         );

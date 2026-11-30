@@ -1,7 +1,7 @@
 <section class="conta-pagina">
   <div class="conta-card perfil-edicao">
     <div class="perfil-capa">
-      <?php if (!empty($user['foto_perfil'])): ?><img src="<?= e(asset($user['foto_perfil'])) ?>" alt="Foto atual do perfil"><?php else: ?><span><?= e(strtoupper(substr($user['name'], 0, 1))) ?></span><?php endif; ?>
+      <?php if (!empty($user['foto_perfil'])): ?><img src="<?= e(asset($user['foto_perfil'])) ?>" alt="Foto atual do perfil"><?php else: ?><span><i class="fa-solid fa-circle-user" aria-hidden="true"></i></span><?php endif; ?>
     </div>
     <h1>Meu perfil</h1>
     <p>Visualize e atualize as informações da sua conta.</p>
