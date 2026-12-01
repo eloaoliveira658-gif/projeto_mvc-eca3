@@ -1,7 +1,7 @@
 <?php
 namespace App\Controllers;
 
-class HomeController extends PageController
+class homecontroller extends PageController
 {
     public function index(): void
     {

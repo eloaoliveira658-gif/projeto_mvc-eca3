@@ -43,32 +43,35 @@ Portanto, o ECA define os deveres da família, da sociedade e do Estado para ass
    a salvo de toda forma de negligência, discriminação, exploração, violência, crueldade e opressão.
         </p>
     </section>
-        <div class="banner2">
-    <h2>A história</h2>
-        <p>
-            A história do Estatuto da Criança e do Adolescente está intrinsecamente ligada ao contexto de fim 
-            da Ditadura Militar e ao processo de redemocratização do Brasil. Naquele contexto, no fim da década de 1980,
-             vários segmentos da sociedade — movimentos populares, profissionais da área da saúde, da educação
-              e da assistência social, profissionais de entidades de atendimento a meninos e meninas em situação de
-               rua — se mobilizaram durante o processo da Constituinte para garantir que os direitos das crianças e
-                dos adolescentes estivessem presentes na Carta Magna.
-        </p>
-        </P>
-        Por esse motivo, e diversamente do que ocorre com a maioria das leis brasileiras, o Estatuto da Criança e 
-        do Adolescente não foi elaborado apenas por um grupo selecionado de juristas do alto de uma “torre de marfim”.
-         Ele é o resultado da reflexão e participação da sociedade civil e levou em consideração a nossa realidade
-          social. Ele prevê, ainda, a contínua articulação de vários segmentos da sociedade civil e debates com setores 
-          governamentais, nascendo o Fórum DCA — fórum permanente voltado para a discussão de direitos da criança e do
-           adolescente.
-        </p>
-        </p>
-        A história do Estatuto da Criança e do Adolescente representa um marco legal fundamental para o país.
-         Ele substituiu uma legislação da época do império, e o seu sentido é assegurar a proteção integral dos
-          direitos infantis e juvenis, promovendo uma abordagem baseada na dignidade, no respeito e na promoção do
-           desenvolvimento saudável das crianças e dos adolescentes brasileiros.
-        </p>
+    <section class="historia-eca">
+        <div class="historia-selo"><i class="fa-solid fa-book-open"></i> NOSSA HISTÓRIA</div>
+        <h2>A história do ECA</h2>
+        <p class="historia-intro">Uma conquista construída com participação social e compromisso com a infância e a adolescência.</p>
+        <div class="historia-linha">
+            <article class="historia-etapa">
+                <span class="historia-ano">Década de 1980</span>
+                <h3>Mobilização da sociedade</h3>
+                <p>No processo de redemocratização do Brasil, movimentos sociais, profissionais da educação, da saúde e da assistência social se mobilizaram para defender que os direitos de crianças e adolescentes fossem reconhecidos na Constituição.</p>
+            </article>
+            <article class="historia-etapa">
+                <span class="historia-ano">1988</span>
+                <h3>Constituição Federal</h3>
+                <p>A Constituição Federal estabeleceu, no artigo 227, que família, sociedade e Estado têm o dever de assegurar, com prioridade absoluta, os direitos de crianças e adolescentes.</p>
+            </article>
+            <article class="historia-etapa">
+                <span class="historia-ano">13 de julho de 1990</span>
+                <h3>Criação do ECA</h3>
+                <p>Foi promulgada a Lei nº 8.069/1990, o Estatuto da Criança e do Adolescente. O ECA consolidou a doutrina da proteção integral e reconheceu crianças e adolescentes como sujeitos de direitos.</p>
+            </article>
+            <article class="historia-etapa">
+                <span class="historia-ano">Atualidade</span>
+                <h3>Proteção também no ambiente digital</h3>
+                <p>Com as mudanças tecnológicas, a proteção de crianças e adolescentes também precisa considerar os desafios da internet, das plataformas digitais, da privacidade e da segurança on-line.</p>
+            </article>
+        </div>
+        <p class="historia-fechamento">O ECA é resultado da participação da sociedade e continua sendo uma referência para a promoção da dignidade, do respeito e do desenvolvimento de crianças e adolescentes.</p>
+    </section>
 
-</div>
     <section class="bloco-conteudo">
         <h2>Quais são os principais objetivos?</h2>
 

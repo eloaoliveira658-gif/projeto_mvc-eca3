@@ -1,0 +1,17 @@
+ATUALIZAÇÃO DO CHAT E DA PÁGINA CONHEÇA O ECA
+
+1. Extraia a pasta projeto_mvc-eca3 para C:\xampp\htdocs.
+2. Mantenha os dados de conexão em config/database.php conforme seu XAMPP.
+3. No phpMyAdmin, selecione o banco projeto_eca, abra a aba SQL e execute o conteúdo de:
+   database/atualizar_chat_curtidas.sql
+4. Acesse http://localhost/projeto_mvc-eca3/ e abra Chat.
+
+O chat permite que visitantes vejam publicações e comentários. Para publicar,
+comentar e curtir é necessário entrar na conta. As publicações e comentários
+utilizam as tabelas postagem e comentario que já existem no banco projeto_eca.
+A nova tabela curtida_postagem guarda as curtidas.
+
+A página Conheça o ECA teve a seção A história reorganizada em uma linha do tempo,
+com cartões e fundo lilás/roxo. O restante do conteúdo foi preservado.
+
+Faça uma cópia da pasta antiga antes de substituir. Não apague seu banco de dados.

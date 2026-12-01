@@ -1,33 +1,66 @@
 <?php
-namespace App\Models;
 
 class Comentario
 {
-    public static function listarPorPost(int $postId): array
+    private PDO $db;
+
+    public function __construct(PDO $db)
     {
-        $stmt = Database::connect()->prepare(
-            'SELECT c.id_comentario AS id, c.id_postagem AS post_id,
-                    c.id_usuario AS usuario_id, c.conteudo, c.data_comentario AS data_criacao,
-                    pe.nome
-             FROM comentario c
-             INNER JOIN usuario u ON u.id_usuario = c.id_usuario
-             INNER JOIN pessoa pe ON pe.id_pessoa = u.id_pessoa
-             WHERE c.id_postagem = ? AND c.status <> \'Excluido\'
-             ORDER BY c.data_comentario ASC'
-        );
+        $this->db = $db;
+    }
+
+    public function listarPorPost($postId)
+    {
+        $sql = "SELECT comentario.*, usuario.nome
+                FROM comentario
+                INNER JOIN usuario
+                ON comentario.usuario_id = usuario.id
+                WHERE comentario.post_id = ?
+                ORDER BY comentario.data_criacao ASC";
+
+        $stmt = $this->db->prepare($sql);
         $stmt->execute([$postId]);
-        return $stmt->fetchAll();
+
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
-    public static function cadastrar(int $post, int $usuario, string $conteudo): void
+    public function cadastrar($post, $usuario, $conteudo)
     {
-        $stmt = Database::connect()->prepare('INSERT INTO comentario (id_usuario, id_postagem, conteudo, status) VALUES (?, ?, ?, \'Ativo\')');
-        $stmt->execute([$usuario, $post, $conteudo]);
+        $sql = "INSERT INTO comentario
+                (post_id, usuario_id, conteudo)
+                VALUES (?, ?, ?)";
+
+        $stmt = $this->db->prepare($sql);
+
+        return $stmt->execute([
+            $post,
+            $usuario,
+            $conteudo
+        ]);
     }
 
-    public static function excluir(int $id, int $usuario): void
+    public function editar($id, $conteudo, $usuario)
     {
-        $stmt = Database::connect()->prepare('UPDATE comentario SET status = \'Excluido\' WHERE id_comentario = ? AND id_usuario = ?');
-        $stmt->execute([$id, $usuario]);
+        $sql = "UPDATE comentario
+                SET conteudo = ?
+                WHERE id = ? AND usuario_id = ?";
+
+        $stmt = $this->db->prepare($sql);
+
+        return $stmt->execute([
+            $conteudo,
+            $id,
+            $usuario
+        ]);
+    }
+
+    public function excluir($id, $usuario)
+    {
+        $sql = "DELETE FROM comentario
+                WHERE id = ? AND usuario_id = ?";
+
+        $stmt = $this->db->prepare($sql);
+
+        return $stmt->execute([$id, $usuario]);
     }
 }

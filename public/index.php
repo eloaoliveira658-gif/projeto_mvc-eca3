@@ -1,10 +1,6 @@
 <?php
 declare(strict_types=1);
 
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
-}
-
 // 0) Caminho base: '/projeto_mvc' em subpasta, '' em VirtualHost
 $base = dirname(dirname($_SERVER['SCRIPT_NAME']));
 define('BASE_URL', rtrim(str_replace('\\', '/', $base), '/'));
@@ -21,7 +17,7 @@ spl_autoload_register(function (string $class) {
 require __DIR__ . '/../app/helpers.php';
 
 // 2) Interpretação da URL
-$url = explode('/', trim($_GET['url'] ?? 'home/index', '/'));
+$url = explode('/', trim($_GET['url'] ?? 'user/index', '/'));
 $controller = 'App\\Controllers\\' . ucfirst($url[0]) . 'Controller';
 $method = $url[1] ?? 'index';
 $params = array_slice($url, 2);
