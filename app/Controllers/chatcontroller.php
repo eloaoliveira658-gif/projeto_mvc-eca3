@@ -18,17 +18,14 @@ class ChatController extends PageController
     {
         $posts = $this->post->listar();
         $comentariosPorPost = [];
-        $curtidasDoUsuario = [];
         $usuario = $_SESSION['usuario'] ?? null;
         foreach ($posts as $item) {
             $id = (int)$item['id'];
             $comentariosPorPost[$id] = $this->post->comentarios($id);
-            if ($usuario) $curtidasDoUsuario[$id] = $this->post->usuarioCurtiu($id, (int)$usuario['id']);
         }
         $this->render('Chat/index', 'Chat da Comunidade', [
             'posts' => $posts,
             'comentariosPorPost' => $comentariosPorPost,
-            'curtidasDoUsuario' => $curtidasDoUsuario,
         ]);
     }
 
@@ -52,15 +49,6 @@ class ChatController extends PageController
         $postId = (int)($_POST['post_id'] ?? 0);
         $conteudo = trim($_POST['conteudo'] ?? '');
         if ($postId > 0 && $conteudo !== '') $this->post->comentar($postId, (int)$usuario['id'], $conteudo);
-        header('Location: ' . url('chat/index#post-' . $postId));
-        exit;
-    }
-
-    public function curtir(): void
-    {
-        $usuario = $this->exigirLogin();
-        $postId = (int)($_POST['post_id'] ?? 0);
-        if ($postId > 0) $this->post->alternarCurtida($postId, (int)$usuario['id']);
         header('Location: ' . url('chat/index#post-' . $postId));
         exit;
     }

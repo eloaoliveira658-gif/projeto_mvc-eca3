@@ -12,7 +12,11 @@ initial-scale=1">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
 <body>
-
+<?php
+$logado = !empty($_SESSION['usuario']['id']);
+$usuarioMenu = $_SESSION['usuario'] ?? [];
+$nomeMenu = $usuarioMenu['nome'] ?? 'Minha conta';
+?>
 <header class="topo">
     <div class="logo">
         <i class="fa-solid fa-shield-halved"></i>
@@ -33,8 +37,29 @@ initial-scale=1">
     </nav>
 
     <div class="acoes">
-        <input type="search" placeholder="Buscar...">
-        <button id="tema"><i class="fa-solid fa-moon"></i></button>
+        <button id="tema" type="button" aria-label="Alternar tema"><i class="fa-solid fa-moon"></i></button>
+        <?php if ($logado): ?>
+            <div class="perfil-menu">
+                <button class="perfil-avatar" id="perfilToggle" type="button" aria-label="Abrir perfil" aria-expanded="false">
+                    <i class="fa-solid fa-circle-user" aria-hidden="true"></i>
+                </button>
+                <div class="perfil-dropdown" id="perfilDropdown" hidden>
+                    <div class="perfil-resumo">
+                        <span class="perfil-icone"><i class="fa-solid fa-circle-user"></i></span>
+                        <div><strong><?= e($nomeMenu) ?></strong><small><?= e($usuarioMenu['email'] ?? '') ?></small></div>
+                    </div>
+                    <a href="<?= e(url('user/profile')) ?>"><i class="fa-regular fa-user"></i> Meu perfil</a>
+                    <a href="<?= e(url('user/settings')) ?>"><i class="fa-solid fa-gear"></i> Configurações</a>
+                    <a href="<?= e(url('user/settings#privacidade')) ?>"><i class="fa-solid fa-shield-halved"></i> Privacidade e segurança</a>
+                    <a href="<?= e(url('chat/index')) ?>"><i class="fa-regular fa-comments"></i> Chat ECA Digital</a>
+                    <form action="<?= e(url('user/logout')) ?>" method="POST">
+                        <button type="submit"><i class="fa-solid fa-right-from-bracket"></i> Sair da conta</button>
+                    </form>
+                </div>
+            </div>
+        <?php else: ?>
+            <a class="entrar-topo" href="<?= e(url('user/login')) ?>">Entrar</a>
+        <?php endif; ?>
     </div>
 </header>
 

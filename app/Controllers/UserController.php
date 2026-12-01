@@ -110,6 +110,7 @@ class UserController
 
                 session_regenerate_id(true);
 
+                $_SESSION['usuario_id'] = (int) $user['id'];
                 $_SESSION['usuario'] = [
                     'id' => $user['id'],
                     'nome' => $user['name'],
@@ -117,7 +118,7 @@ class UserController
                     'login' => $user['login'],
                 ];
 
-                header('Location: ' . url('user/index'));
+                header('Location: ' . url('home/index'));
                 exit;
             }
 
@@ -146,6 +147,24 @@ class UserController
 
         header('Location: ' . url('user/login'));
         exit;
+    }
+
+    public function profile(): void
+    {
+        if (empty($_SESSION['usuario']['id'])) {
+            header('Location: ' . url('user/login')); exit;
+        }
+        $user = User::find((int) $_SESSION['usuario']['id']);
+        $this->render('users/profile', ['title' => 'Meu perfil', 'user' => $user]);
+    }
+
+    public function settings(): void
+    {
+        if (empty($_SESSION['usuario']['id'])) {
+            header('Location: ' . url('user/login')); exit;
+        }
+        $user = User::find((int) $_SESSION['usuario']['id']);
+        $this->render('users/settings', ['title' => 'Configurações', 'user' => $user]);
     }
 
     private function csrfToken(): string

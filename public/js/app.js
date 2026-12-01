@@ -26,3 +26,21 @@ if (botaoTema) {
         }
     });
 }
+
+document.addEventListener('DOMContentLoaded', function () {
+    const toggle = document.getElementById('perfilToggle');
+    const dropdown = document.getElementById('perfilDropdown');
+    if (!toggle || !dropdown) return;
+    toggle.addEventListener('click', function (event) {
+        event.stopPropagation();
+        const abrir = dropdown.hidden;
+        dropdown.hidden = !abrir;
+        toggle.setAttribute('aria-expanded', abrir ? 'true' : 'false');
+    });
+    document.addEventListener('click', function (event) {
+        if (!dropdown.contains(event.target) && !toggle.contains(event.target)) {
+            dropdown.hidden = true;
+            toggle.setAttribute('aria-expanded', 'false');
+        }
+    });
+});

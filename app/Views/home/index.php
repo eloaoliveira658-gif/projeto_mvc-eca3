@@ -55,6 +55,9 @@
     </div>
 </section>
 
+<?php if (!empty($_SESSION['usuario']['id'])): ?>
+<section class="boas-vindas"><h2>Bem-vindo(a), <?= e($_SESSION['usuario']['nome'] ?? 'usuário') ?>!</h2><p>Que bom ter você no ECA Digital. Continue navegando e participe do nosso chat.</p><a class="botao" href="<?= e(url('chat/index')) ?>">Acessar o chat</a></section>
+<?php endif; ?>
 <section class="informacoes">
     <div class="protecao">
         <h2>Por que precisamos de proteção digital?</h2>
@@ -70,13 +73,14 @@
         </a>
     </div>
 
+    <?php if (empty($_SESSION['usuario']['id'])): ?>
     <div class="login">
         <h2><i class="fa-solid fa-database"></i> Acesse nosso site</h2>
 
         <p>Faça login para consultar nossos conteúdos.</p>
 
         <form action="<?= e(url('user/login')) ?>" method="POST">
-            <input type="text" name="usuario" placeholder="Usuário" required>
+            <input type="text" name="login" placeholder="Nome de usuário" required>
             <input type="password" name="senha" placeholder="Senha" required>
 
             <button type="submit" class="botao">Entrar</button>
@@ -89,4 +93,5 @@
             <a href="<?= e(url('eca/index')) ?>" class="botao">Acessar como visitante</a>
         </div>
     </div>
+    <?php endif; ?>
 </section>

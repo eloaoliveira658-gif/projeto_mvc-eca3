@@ -15,7 +15,7 @@
       <div class="composer-footer"><small>Seja respeitoso e não compartilhe dados pessoais.</small><button type="submit"><i class="fa-solid fa-paper-plane"></i> Publicar</button></div>
     </form>
   <?php else: ?>
-    <div class="visitor-note"><i class="fa-solid fa-eye"></i><span>Você está vendo as publicações da comunidade. <a href="<?= e(url('user/login')) ?>">Entre na sua conta</a> para publicar, curtir e comentar.</span></div>
+    <div class="visitor-note"><i class="fa-solid fa-eye"></i><span>Você está vendo as publicações da comunidade. <a href="<?= e(url('user/login')) ?>">Entre na sua conta</a> para publicar e comentar.</span></div>
   <?php endif; ?>
 
   <div class="feed-heading"><div><span class="chat-eyebrow">FIQUE POR DENTRO</span><h2><i class="fa-solid fa-bullhorn"></i> Publicações recentes</h2></div><span class="feed-count"><?= count($posts ?? []) ?> publicações</span></div>
@@ -26,12 +26,11 @@
         <article class="community-post" id="post-<?= $postId ?>">
           <header class="post-author-row"><div class="avatar-default"><i class="fa-solid fa-user"></i></div><div class="post-author"><strong><?= e($p['nome']) ?></strong><small><?= !empty($p['data_publicacao']) ? date('d/m/Y \à\s H:i', strtotime($p['data_publicacao'])) : 'Publicação recente' ?></small></div></header>
           <div class="post-body"><h3><?= e($p['titulo']) ?></h3><p><?= nl2br(e($p['conteudo'])) ?></p></div>
-          <div class="post-stats"><span><i class="fa-solid fa-heart"></i> <?= (int)$p['total_curtidas'] ?> curtidas</span><span><i class="fa-regular fa-comment"></i> <?= (int)$p['total_comentarios'] ?> comentários</span></div>
+          <div class="post-stats"><span><i class="fa-regular fa-comment"></i> <?= (int)$p['total_comentarios'] ?> comentários</span></div>
           <div class="post-actions">
             <?php if (!empty($_SESSION['usuario'])): ?>
-              <form action="<?= e(url('chat/curtir')) ?>" method="POST"><input type="hidden" name="post_id" value="<?= $postId ?>"><button class="action-button <?= !empty($curtidasDoUsuario[$postId]) ? 'is-liked' : '' ?>" type="submit"><i class="fa-solid fa-heart"></i> <?= !empty($curtidasDoUsuario[$postId]) ? 'Curtido' : 'Curtir' ?></button></form>
               <a class="action-button" href="#comentario-<?= $postId ?>"><i class="fa-regular fa-comment"></i> Comentar</a>
-            <?php else: ?><a class="action-button" href="<?= e(url('user/login')) ?>"><i class="fa-regular fa-heart"></i> Entre para curtir</a><a class="action-button" href="<?= e(url('user/login')) ?>"><i class="fa-regular fa-comment"></i> Entre para comentar</a><?php endif; ?>
+            <?php else: ?><a class="action-button" href="<?= e(url('user/login')) ?>"><i class="fa-regular fa-comment"></i> Entre para comentar</a><?php endif; ?>
           </div>
           <section class="comments-area" id="comentario-<?= $postId ?>">
             <h4>Comentários</h4>

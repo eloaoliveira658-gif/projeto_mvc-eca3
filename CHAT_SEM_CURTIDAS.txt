@@ -1,0 +1,9 @@
+CHAT ECA DIGITAL - VERSAO SEM CURTIDAS
+
+Esta versao removeu completamente o recurso de curtidas. O chat utiliza apenas publicacoes e comentarios.
+
+Nao execute nenhum SQL para curtidas e nao precisa criar tabela de curtidas.
+
+Visitantes podem visualizar publicacoes e comentarios. Para publicar ou comentar, e necessario entrar na conta.
+
+Mantenha as tabelas postagem e comentario existentes no banco projeto_eca.
