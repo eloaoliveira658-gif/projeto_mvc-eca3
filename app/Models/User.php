@@ -43,6 +43,33 @@ class User
         return (bool) $stmt->fetchColumn();
     }
 
+    public static function emailExistsForAnotherUser(string $email, int $userId): bool
+    {
+        $stmt = Database::connect()->prepare(
+            'SELECT 1 FROM pessoa p INNER JOIN usuario u ON u.id_pessoa = p.id_pessoa
+             WHERE p.email = ? AND u.id_usuario <> ? LIMIT 1'
+        );
+        $stmt->execute([$email, $userId]);
+        return (bool) $stmt->fetchColumn();
+    }
+
+    public static function updateBasicInfo(int $id, string $name, string $email): void //
+    {
+        $stmt = Database::connect()->prepare(
+            'UPDATE pessoa p INNER JOIN usuario u ON u.id_pessoa = p.id_pessoa
+             SET p.nome = ?, p.email = ? WHERE u.id_usuario = ?'
+        );
+        $stmt->execute([$name, $email, $id]);
+    }
+
+    public static function passwordMatches(int $id, string $password): bool
+    {
+        $stmt = Database::connect()->prepare('SELECT senha FROM usuario WHERE id_usuario = ?');
+        $stmt->execute([$id]);
+        $hash = $stmt->fetchColumn();
+        return is_string($hash) && password_verify($password, $hash);
+    }
+
     public static function create(
         string $name, string $email, string $login, string $password,
         string $birthDate, string $sex, string $address, string $city,
@@ -99,7 +126,7 @@ class User
         $pdo = Database::connect();
         $pdo->beginTransaction();
         try {
-            $stmt = $pdo->prepare('SELECT id_pessoa FROM usuario WHERE id_usuario = ?');
+            $stmt = $pdo->prepare('SELECT id_pessoa FROM usuario WHERE id_usuario = ?');// atualizar
             $stmt->execute([$id]);
             $idPessoa = $stmt->fetchColumn();
             if (!$idPessoa) throw new \RuntimeException('Usuário não encontrado.');
@@ -111,7 +138,7 @@ class User
             $stmt->execute([$name, $email, $birthDate, $sex, $address, $city, $idPessoa]);
 
             if ($password !== '') {
-                $stmt = $pdo->prepare('UPDATE usuario SET login=?, senha=? WHERE id_usuario=?');
+                $stmt = $pdo->prepare('UPDATE usuario SET login=?, senha=? WHERE id_usuario=?'); //verifica
                 $stmt->execute([$login, password_hash($password, PASSWORD_DEFAULT), $id]);
             } else {
                 $stmt = $pdo->prepare('UPDATE usuario SET login=? WHERE id_usuario=?');

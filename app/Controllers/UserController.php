@@ -107,7 +107,56 @@ class UserController
     {
         $this->requireLogin();
         $user = User::find((int) $_SESSION['usuario']['id']);
-        $this->render('users/settings', ['title' => 'Configurações', 'user' => $user]);
+        $this->render('users/settings', [
+            'title' => 'Configurações', 'user' => $user, 'csrf' => $this->csrfToken(),
+            'mensagem' => $_SESSION['config_mensagem'] ?? '', 'erro' => $_SESSION['config_erro'] ?? '',
+        ]);
+        unset($_SESSION['config_mensagem'], $_SESSION['config_erro']);
+    }
+
+    // Cada pessoa pode alterar somente o próprio nome e e-mail.
+    public function updateSettings(): void
+    {
+        $this->requireLogin();
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') { http_response_code(405); exit('Método não permitido.'); }
+        $this->checkCsrf();
+        $id = (int) $_SESSION['usuario']['id'];
+        $name = trim($_POST['name'] ?? '');
+        $email = trim($_POST['email'] ?? '');
+        $errors = [];
+        if ($name === '' || mb_strlen($name) > 100) $errors[] = 'Informe um nome válido (até 100 caracteres).';
+        if (!filter_var($email, FILTER_VALIDATE_EMAIL) || mb_strlen($email) > 150) $errors[] = 'Informe um e-mail válido.';
+        if (User::emailExistsForAnotherUser($email, $id)) $errors[] = 'Este e-mail já está sendo usado por outra conta.';
+        if ($errors) {
+            $_SESSION['config_erro'] = implode(' ', $errors);
+            header('Location: ' . url('user/settings')); exit;
+        }
+        User::updateBasicInfo($id, $name, $email);
+        $_SESSION['usuario']['nome'] = $name;
+        $_SESSION['usuario']['email'] = $email;
+        $_SESSION['config_mensagem'] = 'Suas informações foram atualizadas com sucesso.';
+        header('Location: ' . url('user/settings')); exit;
+    }
+
+    // Exclui a própria conta somente após confirmar a senha atual.
+    public function deleteAccount(): void
+    {
+        $this->requireLogin();
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') { http_response_code(405); exit('Método não permitido.'); }
+        $this->checkCsrf();
+        $id = (int) $_SESSION['usuario']['id'];
+        if (!User::passwordMatches($id, $_POST['current_password'] ?? '')) {
+            $_SESSION['config_erro'] = 'A senha informada está incorreta. A conta não foi excluída.';
+            header('Location: ' . url('user/settings')); exit;
+        }
+        User::delete($id);
+        $_SESSION = [];
+        if (ini_get('session.use_cookies')) {
+            $params = session_get_cookie_params();
+            setcookie(session_name(), '', time() - 42000, $params['path'], $params['domain'], $params['secure'], $params['httponly']);
+        }
+        session_destroy();
+        header('Location: ' . url('home/index')); exit;
     }
 
     public function update(string $id = ''): void
