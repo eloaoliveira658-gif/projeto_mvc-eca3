@@ -5,7 +5,12 @@
     <p>Compartilhe ideias, tire dúvidas e participe de conversas sobre direitos e segurança digital.</p></div>
   </section>
 
-  <?php if (!empty($_SESSION['usuario'])): ?>
+  <?php if (!empty($_SESSION['chat_erro'])): ?>
+    <div class="chat-alerta-erro"><?= e($_SESSION['chat_erro']) ?></div>
+    <?php unset($_SESSION['chat_erro']); ?>
+  <?php endif; ?>
+
+  <?php if (!empty($_SESSION['usuario']) && \App\Models\User::postingAllowed((int)$_SESSION['usuario']['id'])): ?>
     <form action="<?= e(url('chat/publicar')) ?>" method="POST" class="composer-card">
       <div class="composer-heading"><i class="fa-solid fa-pen-to-square"></i><div><h2>Crie uma publicação</h2><p>Uma boa conversa começa com uma ideia.</p></div></div>
       <label for="titulo-post">Título da publicação</label>
@@ -14,6 +19,8 @@
       <textarea id="conteudo-post" name="conteudo" rows="4" placeholder="Escreva sua ideia, dúvida ou informação..." required></textarea>
       <div class="composer-footer"><small>Seja respeitoso e não compartilhe dados pessoais.</small><button type="submit"><i class="fa-solid fa-paper-plane"></i> Publicar</button></div>
     </form>
+  <?php elseif (!empty($_SESSION['usuario'])): ?>
+    <div class="visitor-note"><i class="fa-solid fa-circle-info"></i><span>Sua conta está temporariamente impedida de criar novas postagens. Você ainda pode acompanhar a comunidade.</span></div>
   <?php else: ?>
     <div class="visitor-note"><i class="fa-solid fa-eye"></i><span>Você está vendo as publicações da comunidade. <a href="<?= e(url('user/login')) ?>">Entre na sua conta</a> para publicar e comentar.</span></div>
   <?php endif; ?>

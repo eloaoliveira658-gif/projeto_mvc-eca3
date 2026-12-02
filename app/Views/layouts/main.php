@@ -10,7 +10,7 @@ initial-scale=1">
     <!-- Imagem opcional: adicione public/img/logo.png antes de usar. -->
     <link rel="stylesheet" href="<?= e(asset('css/estilo.css')) ?>">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-
+</head>
 <body>
 <?php
 $logado = !empty($_SESSION['usuario']['id']);
@@ -66,7 +66,7 @@ $nomeMenu = $usuarioMenu['nome'] ?? 'Minha conta';
     </div>
 </header>
 
-<main>
+<main class="conteudo-principal">
     <?= $content ?? '' ?>
 </main>
 
@@ -80,8 +80,9 @@ $nomeMenu = $usuarioMenu['nome'] ?? 'Minha conta';
 
      <div>
         <h3>Links rápidos</h3>
-        <p>Início | Conheça o ECA | Direitos Digitais</p>
-        <p>Segurança | Responsáveis | chat</p>
+        <p><a href="<?= e(url('home/index')) ?>">Início</a> · <a href="<?= e(url('eca/index')) ?>">Conheça o ECA</a></p>
+        <p><a href="<?= e(url('direitos/index')) ?>">Direitos Digitais</a> · <a href="<?= e(url('seguranca/index')) ?>">Segurança</a></p>
+        <p><a href="<?= e(url('responsaveis/index')) ?>">Responsáveis</a> · <a href="<?= e(url('chat/index')) ?>">Chat</a></p>
     </div>
 
     <div>

@@ -3,6 +3,7 @@ namespace App\Controllers;
 
 use App\Models\Database;
 use App\Models\Post;
+use App\Models\User;
 
 class ChatController extends PageController
 {
@@ -33,6 +34,11 @@ class ChatController extends PageController
     {
         $usuario = $this->exigirLogin();
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            if (!User::postingAllowed((int)$usuario['id'])) {
+                $_SESSION['chat_erro'] = 'Sua conta está temporariamente impedida de criar novas postagens.';
+                header('Location: ' . url('chat/index'));
+                exit;
+            }
             $titulo = trim($_POST['titulo'] ?? '');
             $conteudo = trim($_POST['conteudo'] ?? '');
             if ($titulo !== '' && $conteudo !== '') {

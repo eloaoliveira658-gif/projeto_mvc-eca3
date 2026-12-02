@@ -148,6 +148,14 @@ class User
         }
     }
 
+
+    public static function postingAllowed(int $id): bool
+    {
+        $stmt = Database::connect()->prepare("SELECT status FROM usuario WHERE id_usuario = ?");
+        $stmt->execute([$id]);
+        return $stmt->fetchColumn() === 'Ativo';
+    }
+
     public static function adminStats(): array
     {
         $pdo = Database::connect();
