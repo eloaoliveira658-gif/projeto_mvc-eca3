@@ -5,274 +5,156 @@ class User
 {
     public static function all(): array
     {
-        $sql = 'SELECT u.id_usuario AS id,
-                       p.nome AS name,
-                       p.email AS email
+        $sql = 'SELECT u.id_usuario AS id, u.login,
+                       p.nome AS name, p.email,
+                       p.data_nascimento, p.sexo, p.endereco, p.cidade,
+                       EXISTS(SELECT 1 FROM administrador a WHERE a.id_usuario = u.id_usuario) AS is_admin
                 FROM usuario u
-                INNER JOIN pessoa p
-                ON p.id_pessoa = u.id_pessoa
+                INNER JOIN pessoa p ON p.id_pessoa = u.id_pessoa
                 ORDER BY p.nome';
-
         return Database::connect()->query($sql)->fetchAll();
     }
 
     public static function find(int $id): ?array
     {
         $stmt = Database::connect()->prepare(
-            'SELECT u.id_usuario AS id,
-                    u.login AS login,
-                    p.nome AS name,
-                    p.email AS email
-             FROM usuario u
-             INNER JOIN pessoa p
-             ON p.id_pessoa = u.id_pessoa
+            'SELECT u.id_usuario AS id, u.id_pessoa, u.login,
+                    p.nome AS name, p.email, p.data_nascimento,
+                    p.sexo, p.endereco, p.cidade,
+                    EXISTS(SELECT 1 FROM administrador a WHERE a.id_usuario = u.id_usuario) AS is_admin
+             FROM usuario u INNER JOIN pessoa p ON p.id_pessoa = u.id_pessoa
              WHERE u.id_usuario = ?'
         );
-
         $stmt->execute([$id]);
-
         return $stmt->fetch() ?: null;
     }
 
     public static function emailExists(string $email): bool
     {
-        $stmt = Database::connect()->prepare(
-            'SELECT 1 FROM pessoa WHERE email = ?'
-        );
-
+        $stmt = Database::connect()->prepare('SELECT 1 FROM pessoa WHERE email = ?');
         $stmt->execute([$email]);
-
         return (bool) $stmt->fetchColumn();
     }
 
     public static function loginExists(string $login): bool
     {
-        $stmt = Database::connect()->prepare(
-            'SELECT 1 FROM usuario WHERE login = ?'
-        );
-
+        $stmt = Database::connect()->prepare('SELECT 1 FROM usuario WHERE login = ?');
         $stmt->execute([$login]);
-
         return (bool) $stmt->fetchColumn();
     }
 
     public static function create(
-        string $name,
-        string $email,
-        string $login,
-        string $password
+        string $name, string $email, string $login, string $password,
+        string $birthDate, string $sex, string $address, string $city,
+        bool $isAdmin = false
     ): int {
         $pdo = Database::connect();
-
         $pdo->beginTransaction();
-
         try {
-            // Primeiro salva os dados pessoais
             $stmt = $pdo->prepare(
-                'INSERT INTO pessoa (nome, email)
-                 VALUES (?, ?)'
+                'INSERT INTO pessoa (nome, email, data_nascimento, sexo, endereco, cidade)
+                 VALUES (?, ?, ?, ?, ?, ?)'
             );
-
-            $stmt->execute([$name, $email]);
-
+            $stmt->execute([$name, $email, $birthDate, $sex, $address, $city]);
             $idPessoa = (int) $pdo->lastInsertId();
 
-            // Depois salva o usuário vinculado à pessoa
             $stmt = $pdo->prepare(
-                'INSERT INTO usuario (id_pessoa, login, senha)
-                 VALUES (?, ?, ?)'
+                'INSERT INTO usuario (id_pessoa, login, senha) VALUES (?, ?, ?)'
             );
-
-            $senhaCriptografada = password_hash(
-                $password,
-                PASSWORD_DEFAULT
-            );
-
-            $stmt->execute([
-                $idPessoa,
-                $login,
-                $senhaCriptografada
-            ]);
-
+            $stmt->execute([$idPessoa, $login, password_hash($password, PASSWORD_DEFAULT)]);
             $idUsuario = (int) $pdo->lastInsertId();
 
-            $pdo->commit();
-
-            return $idUsuario;
-
-        } catch (\Throwable $e) {
-            if ($pdo->inTransaction()) {
-                $pdo->rollBack();
+            if ($isAdmin) {
+                $stmt = $pdo->prepare(
+                    "INSERT INTO administrador (id_usuario, cargo, data_admissao, status)
+                     VALUES (?, 'Administrador', CURRENT_DATE(), 'Ativo')"
+                );
+                $stmt->execute([$idUsuario]);
             }
-
+            $pdo->commit();
+            return $idUsuario;
+        } catch (\Throwable $e) {
+            if ($pdo->inTransaction()) $pdo->rollBack();
             throw $e;
         }
     }
 
-    // Procura o usuário pelo login
     public static function findByLogin(string $login): ?array
     {
         $stmt = Database::connect()->prepare(
-            'SELECT u.id_usuario AS id,
-                    u.login,
-                    u.senha,
-                    p.nome AS name,
-                    p.email AS email
-             FROM usuario u
-             INNER JOIN pessoa p
-             ON p.id_pessoa = u.id_pessoa
-             WHERE u.login = ?
-             LIMIT 1'
+            'SELECT u.id_usuario AS id, u.login, u.senha,
+                    p.nome AS name, p.email,
+                    EXISTS(SELECT 1 FROM administrador a WHERE a.id_usuario = u.id_usuario AND a.status = "Ativo") AS is_admin
+             FROM usuario u INNER JOIN pessoa p ON p.id_pessoa = u.id_pessoa
+             WHERE u.login = ? LIMIT 1'
         );
-
         $stmt->execute([$login]);
-
         return $stmt->fetch() ?: null;
     }
 
-    // Atualiza os dados do usuário
-public static function update(
-    int $id,
-    string $name,
-    string $email,
-    string $login,
-    string $password = ''
-): void {
-
-    $pdo = Database::connect();
-
-    $pdo->beginTransaction();
-
-    try {
-
-        // Busca a pessoa relacionada ao usuário
-        $stmt = $pdo->prepare(
-            'SELECT id_pessoa
-             FROM usuario
-             WHERE id_usuario = ?'
-        );
-
-        $stmt->execute([$id]);
-
-        $idPessoa = $stmt->fetchColumn();
-
-        if (!$idPessoa) {
-            throw new \RuntimeException(
-                'Usuário não encontrado.'
-            );
-        }
-
-        // Atualiza nome e e-mail
-        $stmt = $pdo->prepare(
-            'UPDATE pessoa
-             SET nome = ?, email = ?
-             WHERE id_pessoa = ?'
-        );
-
-        $stmt->execute([
-            $name,
-            $email,
-            $idPessoa
-        ]);
-
-        // Se informou uma nova senha, atualiza também
-        if ($password !== '') {
-
-            $senha = password_hash(
-                $password,
-                PASSWORD_DEFAULT
-            );
+    public static function update(
+        int $id, string $name, string $email, string $login, string $password = '',
+        string $birthDate = '', string $sex = '', string $address = '', string $city = ''
+    ): void {
+        $pdo = Database::connect();
+        $pdo->beginTransaction();
+        try {
+            $stmt = $pdo->prepare('SELECT id_pessoa FROM usuario WHERE id_usuario = ?');
+            $stmt->execute([$id]);
+            $idPessoa = $stmt->fetchColumn();
+            if (!$idPessoa) throw new \RuntimeException('Usuário não encontrado.');
 
             $stmt = $pdo->prepare(
-                'UPDATE usuario
-                 SET login = ?, senha = ?
-                 WHERE id_usuario = ?'
+                'UPDATE pessoa SET nome=?, email=?, data_nascimento=?, sexo=?, endereco=?, cidade=?
+                 WHERE id_pessoa=?'
             );
+            $stmt->execute([$name, $email, $birthDate, $sex, $address, $city, $idPessoa]);
 
-            $stmt->execute([
-                $login,
-                $senha,
-                $id
-            ]);
-
-        } else {
-
-            $stmt = $pdo->prepare(
-                'UPDATE usuario
-                 SET login = ?
-                 WHERE id_usuario = ?'
-            );
-
-            $stmt->execute([
-                $login,
-                $id
-            ]);
+            if ($password !== '') {
+                $stmt = $pdo->prepare('UPDATE usuario SET login=?, senha=? WHERE id_usuario=?');
+                $stmt->execute([$login, password_hash($password, PASSWORD_DEFAULT), $id]);
+            } else {
+                $stmt = $pdo->prepare('UPDATE usuario SET login=? WHERE id_usuario=?');
+                $stmt->execute([$login, $id]);
+            }
+            $pdo->commit();
+        } catch (\Throwable $e) {
+            if ($pdo->inTransaction()) $pdo->rollBack();
+            throw $e;
         }
-
-        $pdo->commit();
-
-    } catch (\Throwable $e) {
-
-        if ($pdo->inTransaction()) {
-            $pdo->rollBack();
-        }
-
-        throw $e;
     }
-  }
 
+    public static function delete(int $id): void
+    {
+        $pdo = Database::connect();
+        $pdo->beginTransaction();
+        try {
+            $stmt = $pdo->prepare('SELECT id_pessoa FROM usuario WHERE id_usuario=?');
+            $stmt->execute([$id]);
+            $idPessoa = $stmt->fetchColumn();
+            if (!$idPessoa) throw new \RuntimeException('Usuário não encontrado.');
 
-  // Exclui um usuário
-public static function delete(int $id): void
-{
-    $pdo = Database::connect();
-
-    $pdo->beginTransaction();
-
-    try {
-
-        // Descobre qual pessoa pertence ao usuário
-        $stmt = $pdo->prepare(
-            'SELECT id_pessoa
-             FROM usuario
-             WHERE id_usuario = ?'
-        );
-
-        $stmt->execute([$id]);
-
-        $idPessoa = $stmt->fetchColumn();
-
-        if (!$idPessoa) {
-            throw new \RuntimeException(
-                'Usuário não encontrado.'
-            );
+            // Remove primeiro os vínculos dependentes para respeitar as chaves estrangeiras.
+            $pdo->prepare('DELETE FROM administrador WHERE id_usuario=?')->execute([$id]);
+            $pdo->prepare('DELETE c FROM comentario c INNER JOIN postagem p ON p.id_postagem=c.id_postagem WHERE p.id_usuario=?')->execute([$id]);
+            $pdo->prepare('DELETE FROM comentario WHERE id_usuario=?')->execute([$id]);
+            $pdo->prepare('DELETE FROM postagem WHERE id_usuario=?')->execute([$id]);
+            $pdo->prepare('DELETE FROM usuario WHERE id_usuario=?')->execute([$id]);
+            $pdo->prepare('DELETE FROM pessoa WHERE id_pessoa=?')->execute([$idPessoa]);
+            $pdo->commit();
+        } catch (\Throwable $e) {
+            if ($pdo->inTransaction()) $pdo->rollBack();
+            throw $e;
         }
-
-        // Exclui o usuário
-        $stmt = $pdo->prepare(
-            'DELETE FROM usuario
-             WHERE id_usuario = ?'
-        );
-
-        $stmt->execute([$id]);
-
-        // Exclui a pessoa relacionada
-        $stmt = $pdo->prepare(
-            'DELETE FROM pessoa
-             WHERE id_pessoa = ?'
-        );
-
-        $stmt->execute([$idPessoa]);
-
-        $pdo->commit();
-
-    } catch (\Throwable $e) {
-
-        if ($pdo->inTransaction()) {
-            $pdo->rollBack();
-        }
-
-        throw $e;
     }
-  }
+
+    public static function adminStats(): array
+    {
+        $pdo = Database::connect();
+        return [
+            'usuarios' => (int) $pdo->query('SELECT COUNT(*) FROM usuario')->fetchColumn(),
+            'postagens' => (int) $pdo->query('SELECT COUNT(*) FROM postagem')->fetchColumn(),
+            'comentarios' => (int) $pdo->query('SELECT COUNT(*) FROM comentario')->fetchColumn(),
+        ];
+    }
 }

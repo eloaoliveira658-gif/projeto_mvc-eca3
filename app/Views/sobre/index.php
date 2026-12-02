@@ -217,12 +217,12 @@
         <article class="integrante-card">
 
             <div class="integrante-foto">
-                <img src="<?= e(asset('img/integrante1.jpg')) ?>"
+                <img src="<?= e(asset('img/participante1.jpeg')) ?>"
                      alt="Foto do primeiro integrante">
             </div>
 
             <div class="integrante-info">
-                <h3>Nome do primeiro integrante</h3>
+                <h3>Grasiely Teixeira Alves</h3>
 
                 <span>Desenvolvimento e pesquisa</span>
 
@@ -239,12 +239,12 @@
         <article class="integrante-card">
 
             <div class="integrante-foto">
-                <img src="<?= e(asset('img/integrante2.jpg')) ?>"
+                <img src="<?= e(asset('img/participante2.jpg')) ?>"
                      alt="Foto do segundo integrante">
             </div>
 
             <div class="integrante-info">
-                <h3>Nome do segundo integrante</h3>
+                <h3>Kleisla Anthonelly de Castro Lopes</h3>
 
                 <span>Pesquisa e conteúdo</span>
 
@@ -261,12 +261,12 @@
         <article class="integrante-card">
 
             <div class="integrante-foto">
-                <img src="<?= e(asset('img/integrante3.jpg')) ?>"
+                <img src="<?= e(asset('img/participante3.jpg')) ?>"
                      alt="Foto do terceiro integrante">
             </div>
 
             <div class="integrante-info">
-                <h3>Nome do terceiro integrante</h3>
+                <h3>Eloá Cristina da Silva Oliveira</h3>
 
                 <span>Organização e desenvolvimento</span>
 

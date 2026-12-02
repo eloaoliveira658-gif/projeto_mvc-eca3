@@ -1,0 +1,23 @@
+ALTERAÇÕES REALIZADAS NO ECA DIGITAL
+
+1. A tabela pessoa agora recebe nome, e-mail, data de nascimento, sexo, endereço e cidade.
+   O ID da pessoa é gerado automaticamente pelo MySQL e ligado à tabela usuario.
+2. O formulário de cadastro solicita todos esses dados.
+3. O campo Código de administrador é opcional. Para este projeto, o código definido é 1234.
+   Se ficar vazio, a conta será comum. Se informar 1234, a conta será registrada também
+   na tabela administrador.
+4. Depois de entrar, um administrador é encaminhado ao Painel ADM.
+5. O painel mostra totais e oferece acesso ao gerenciamento de usuários e à comunidade.
+   As rotas de gerenciamento de usuários agora exigem sessão de administrador.
+
+IMPORTANTE — BANCO DE DADOS
+Antes de testar, faça um backup do banco projeto_eca. Depois, no phpMyAdmin:
+- Selecione o banco projeto_eca.
+- Abra a aba SQL.
+- Importe/execute o arquivo database/atualizar_pessoa_administrador.sql.
+
+SEGURANÇA
+O código 1234 foi implementado conforme solicitado para o projeto escolar. Não use esse
+código fixo em um site público ou real: qualquer pessoa que o descubra pode criar uma
+conta administrativa. Em produção, o acesso ADM deve ser concedido somente por um
+administrador existente ou por uma configuração privada no servidor.

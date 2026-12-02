@@ -34,6 +34,9 @@ $nomeMenu = $usuarioMenu['nome'] ?? 'Minha conta';
         <a href="<?= e(url('responsaveis/index')) ?>">Responsáveis</a>
         <a href="<?= e(url('chat/index')) ?>">Chat</a>
         <a href="<?= e(url('sobre/index')) ?>">Sobre Nós</a>
+        <?php if (!empty($_SESSION['usuario']['is_admin'])): ?>
+            <a href="<?= e(url('admin/index')) ?>">Painel ADM</a>
+        <?php endif; ?>
     </nav>
 
     <div class="acoes">
@@ -71,31 +74,54 @@ $nomeMenu = $usuarioMenu['nome'] ?? 'Minha conta';
     <div>
         <h2>ECA DIGITAL</h2>
         <p>Informação • Proteção • Segurança</p>
+                <p>Um projeto educativo para informar, proteger e promover os direitos de crianças e adolescentes no ambiente digital.</p>
+
     </div>
 
-    <div>
-        <p>Um projeto educativo para informar, proteger e promover os direitos de crianças e adolescentes no ambiente digital.</p>
-    </div>
-
-    <div>
+     <div>
         <h3>Links rápidos</h3>
         <p>Início | Conheça o ECA | Direitos Digitais</p>
-        <p>Segurança | Responsáveis | Ajuda</p>
+        <p>Segurança | Responsáveis | chat</p>
     </div>
+
+    <div>
+        <h3>Onde encontrar ajuda</h3>
+        <p>Conselho Tutelar | Polícia Federal | Disque 100</p>
+    </div>
+
+   
 
     <div>
         <h3>Fontes e Referências</h3>
-        <p>ECA - Lei nº 8.069/1990</p>
-        <p>Brasil (gov.br)</p>
+        <p>ECA- Lei nº 8.069/1990</p>
+        <p>ECA digital</p>
+        <p>Lei geral de proteção de dados</p>
     </div>
 
     <div>
-        <h3>Desenvolvido por:</h3>
-        <p>Projeto ECA Digital ♥️</p>
+        <h3>Desenvolvido por:  </h3>
+        <p>Intregantes do Projeto ECA Digital</p>
+        <p>2026 ECA Digital. todos os direitos reservados</p>
     </div>
 </footer>
 
 <script src="<?= e(asset('js/app.js')) ?>"></script>
+
+<!-- VLibras - Acessibilidade em Libras -->
+<div vw class="enabled">
+    <div vw-access-button class="active"></div>
+    <div vw-plugin-wrapper>
+        <div class="vw-plugin-top-wrapper"></div>
+    </div>
+</div>
+
+<script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+
+<script>
+    new window.VLibras.Widget(
+        'https://vlibras.gov.br/app'
+    );
+</script>
 
 </body>
 </html>
